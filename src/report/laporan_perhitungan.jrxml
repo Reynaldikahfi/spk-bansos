@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="dc54c4eb-ebb0-45e6-8043-52ab84dd4e7f">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Arial" fontSize="26" isBold="true" pdfFontName="Helvetica-Bold"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<parameter name="tahun" class="java.lang.Integer"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT * FROM perhitungan 
+        WHERE tahun = $P{tahun} 
+        ORDER BY peringkat ASC]]>
+	</queryString>
+	<field name="tahun" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="peringkat" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="NIK" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_warga" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="hasil_perhitungan" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement style="SubTitle" x="170" y="33" width="263" height="22" forecolor="#000000" uuid="b06a4c50-0003-43c6-a6fd-9fa093874bbf"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Jl. Cilangkap No.1, Cilangkap, Kec. Tapos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="170" y="55" width="263" height="22" forecolor="#000000" uuid="181b2142-bed8-4f84-a55d-bd18d1a4fd91"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Kota Depok, Jawa Barat 16458.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Title" x="170" y="0" width="263" height="33" uuid="e7c40e31-91ae-45c5-92c7-12b368045037"/>
+				<textElement verticalAlignment="Middle">
+					<font size="20"/>
+				</textElement>
+				<text><![CDATA[KELURAHAN CILANGKAP]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="0" width="111" height="77" uuid="df402177-780b-49c4-b011-ce6473232898"/>
+				<imageExpression><![CDATA["E:\\RCK\\TA\\NetBeansProjects\\appBansos\\src\\report\\LogoKel.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="36" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="35" width="555" height="1" uuid="4eebfa50-fc93-4799-817f-6c997c3f9c32"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="0" y="19" width="86" height="15" forecolor="#000000" uuid="9424e32d-5946-4969-9519-6df27852c419"/>
+				<text><![CDATA[Tahun]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="86" y="21" width="84" height="15" forecolor="#000000" uuid="11faec04-e13f-4776-95ea-a276dfbee379"/>
+				<text><![CDATA[Peringkat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="170" y="21" width="111" height="15" forecolor="#000000" uuid="921be9e9-afd8-4c30-bd5c-058c29bd9451"/>
+				<text><![CDATA[NIK]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="281" y="19" width="163" height="15" forecolor="#000000" uuid="843c1870-41cf-42fe-8e90-1b040f718f2d"/>
+				<text><![CDATA[Nama Warga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="444" y="19" width="111" height="15" forecolor="#000000" uuid="54afb33b-3813-4a9d-a840-e295df5caafd"/>
+				<text><![CDATA[Nilai]]></text>
+			</staticText>
+			<line>
+				<reportElement x="2" y="0" width="553" height="1" uuid="b56b1a70-29b4-45db-abce-208474a017ff"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1" uuid="ac864777-3ff0-4775-af0c-41c6f2d7b392"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement style="Detail" x="0" y="0" width="86" height="15" uuid="ff6990e7-62c3-416b-b1e8-aab56a75186f"/>
+				<textFieldExpression><![CDATA[$F{tahun}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="86" y="0" width="84" height="15" uuid="7e471c9e-61dd-4766-8dee-c3503dfc529c"/>
+				<textFieldExpression><![CDATA[$F{peringkat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="281" y="0" width="163" height="15" uuid="d4785436-0c09-4824-9938-ff64324217ff"/>
+				<textFieldExpression><![CDATA[$F{nama_warga}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="444" y="0" width="111" height="15" uuid="a54e10ab-f8aa-4a32-bb8b-aabb0e8bc66e"/>
+				<textFieldExpression><![CDATA[$F{hasil_perhitungan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="170" y="0" width="111" height="15" uuid="84de5cbc-d68c-44c7-bdc7-3f683504fa49"/>
+				<textFieldExpression><![CDATA[$F{NIK}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="157" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="156" width="555" height="1" uuid="49cb6869-77d0-427f-9075-e99fc590b51b"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="428" y="55" width="79" height="20" uuid="fee696c8-f8ff-4066-8011-6343d7136ed6"/>
+				<text><![CDATA[Lurah Cilangkap]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="392" y="35" width="52" height="20" uuid="d6d7fb33-b0ca-41ca-9401-0f4144dcbf01"/>
+				<text><![CDATA[Cilangkap,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="377" y="126" width="174" height="20" uuid="56f57b9e-6d3c-4553-8005-7a686e5dcdd2"/>
+				<text><![CDATA[GHALIH CATUR PRASATYA, S.STP]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="444" y="35" width="97" height="20" uuid="cc3d5709-ef5a-47d4-96fd-f8c827b56248"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", new java.util.Locale("id", "ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement style="Column header" x="0" y="0" width="80" height="20" forecolor="#000000" uuid="c879d00b-97eb-41fb-afaf-d31c972811b7"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER} + " dari"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="Column header" x="80" y="0" width="40" height="20" forecolor="#000000" uuid="812f3b73-f8ec-4d57-848a-b08ac383dfb0"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
